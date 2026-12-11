@@ -239,6 +239,7 @@
         <dt>Square feet</dt><dd>${quoted(r.square_feet, r.square_feet_as_written)}</dd>
         <dt>Applicant</dt><dd>${show(r.applicant)}</dd>
         <dt>Date filed</dt><dd>${show(fmtDate(r.date_filed))}</dd>
+        ${DATA.history ? `<dt>First seen by Plat</dt><dd>${r.first_seen ? esc(fmtDate(r.first_seen)) : `already listed when tracking started (${esc(fmtDate(DATA.history.tracking_started))})`}</dd>` : ""}
         <dt>Status</dt><dd>${show(r.status)}</dd>
         <dt>Decision date</dt><dd>${show(fmtDate(r.decision_date))}</dd>
         <dt>City staff contact</dt><dd>${show(r.staff_contact)}</dd>
@@ -314,6 +315,43 @@
     $("timeline").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.click(); });
   }
 
+  // ---------- What's new (Plat's own daily history) ----------
+  function renderChanges() {
+    const h = DATA.history;
+    const note = $("changes-note"), feed = $("feed");
+    if (!h) { note.textContent = "History isn't available yet."; return; }
+    const started = fmtDate(h.tracking_started, { month: "long", day: "numeric", year: "numeric" });
+    note.textContent = `Plat checks the cities' data every morning and records anything that changed. Tracking started ${started}.`;
+    const events = h.events || [];
+    if (!events.length) {
+      feed.innerHTML = `<div class="feed-empty"><span class="pulse"></span><div><strong>No changes recorded yet.</strong>
+        Plat started tracking on ${esc(started)}. New requests, status changes and newly scheduled hearings will appear here as the cities update their data.</div></div>`;
+      return;
+    }
+    const TAG = { new: "New request", status: "Status change", hearing: "Hearing set", decision: "Decision", removed: "No longer listed", back: "Listed again" };
+    const line = (e) => {
+      if (e.kind === "new") return "first appeared in the city's data";
+      if (e.kind === "status") return `${esc(e.from || "no status")} → <strong>${esc(e.to || "no status")}</strong>`;
+      if (e.kind === "hearing") return `${esc(e.label)} on <strong>${esc(fmtDate(e.to))}</strong>`;
+      if (e.kind === "decision") return `decision dated ${esc(fmtDate(e.to))}`;
+      if (e.kind === "removed") return "no longer appears in the city's data";
+      if (e.kind === "back") return "appears in the city's data again";
+      return "";
+    };
+    const days = [];
+    events.forEach((e) => { const last = days[days.length - 1]; if (last && last.date === e.date) last.items.push(e); else days.push({ date: e.date, items: [e] }); });
+    const LIMIT = 40;
+    let shown = 0;
+    feed.innerHTML = days.map((d) => {
+      if (shown >= LIMIT) return "";
+      const items = d.items.slice(0, LIMIT - shown); shown += items.length;
+      return `<div class="feed-day"><div class="feed-date">${esc(fmtDate(d.date, { month: "short", day: "numeric" }))}</div><ul class="feed-list">${items.map((e) =>
+        `<li class="feed-item"${byId.has(e.id) ? ` data-id="${esc(e.id)}" tabindex="0"` : ""}><span class="tag ${esc(e.kind)}">${TAG[e.kind] || esc(e.kind)}</span>${dot(e.city)}<span class="name">${esc(e.name)}</span><span class="change">${line(e)}</span></li>`).join("")}</ul></div>`;
+    }).join("") + (events.length > LIMIT ? `<p class="note">Showing the latest ${LIMIT} of ${events.length} changes from the last 90 days.</p>` : "");
+    feed.addEventListener("click", (e) => { const li = e.target.closest(".feed-item[data-id]"); if (li) { $("explore").scrollIntoView(); openCase(li.dataset.id, {}); } });
+    feed.addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.click(); });
+  }
+
   // ---------- Charts ----------
   function chartDurham() {
     const pts = (DATA.stats && DATA.stats.durham_approval_days) || [];
@@ -340,7 +378,7 @@
       <div class="bigstat">${Math.round(mid)} days</div><div class="note">median · fastest ${days[0]}, slowest ${days[days.length - 1]}</div>
       <div class="strip" style="height:${Math.max(110, Math.max(...levels.filter(Boolean)) * 15 + 24)}px">${dots}<span class="median" style="left:${(mid / max) * 100}%"><span>Median</span></span></div>
       <div class="ticks">${ticks.join("")}</div>
-      <figcaption>Raleigh doesn't publish filing dates, so its approval times can't be measured yet.</figcaption>`;
+      <figcaption>Raleigh doesn't publish filing dates. ${DATA.history ? `Since ${esc(fmtDate(DATA.history.tracking_started))}, Plat records the day each new Raleigh case first appears, so Raleigh approval times will show up here as those cases are decided.` : "Its approval times can't be measured yet."}</figcaption>`;
   }
 
   function chartTypes() {
@@ -403,6 +441,7 @@
   refreshMarkers(first);
   fit(first);
   renderTimeline();
+  renderChanges();
   chartDurham();
   let lastW = innerWidth;
   window.addEventListener("resize", () => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; chartDurham(); } });

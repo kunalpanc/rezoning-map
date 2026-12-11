@@ -66,6 +66,26 @@ by itself every morning (around 6–7 AM Eastern) using
 - **Changing the page:** edit the files here, then upload the changed files to
   GitHub (Add file → Upload files). The site updates in a minute or two.
 
+## History ("What's new")
+
+Each morning the data script compares the cities' data with what it saw the
+day before and writes down what changed in `data/history.json`:
+
+- **New request**: a case that wasn't in the city's data before
+- **Status change**: for example In Process → Approved
+- **Hearing set**: a new Planning Commission or Council date (Durham)
+- **No longer listed**: a case that disappeared from the city's data
+
+It also saves a small copy of each day's statuses in `data/snapshots/`.
+
+Tracking started on the first run on GitHub. Cases that already existed then
+are not counted as "new". For Raleigh, the day a case first appears is the
+closest thing to a filing date, because Raleigh doesn't publish one.
+
+**Important:** the real history lives only on GitHub. Running the script on
+your own computer makes a separate local history; never upload `data/`
+from your computer, or it would replace the real one.
+
 ## Rules this project follows
 
 - Only official city data. Nothing is made up.
