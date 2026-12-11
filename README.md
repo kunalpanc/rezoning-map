@@ -1,6 +1,6 @@
-# Rezoning Map (Raleigh & Durham)
+# Plat: rezoning requests in Raleigh & Durham
 
-A map of open rezoning requests in **Raleigh** and **Durham**, built only from
+Plat is a map of open rezoning requests in **Raleigh** and **Durham**, built only from
 official city data.
 
 ## What's in this folder

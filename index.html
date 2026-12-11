@@ -3,37 +3,159 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rezoning Requests: Raleigh &amp; Durham</title>
-  <meta name="description" content="Map of open rezoning requests in Raleigh and Durham, NC, from official city data.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23c2410c' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <title>Plat · Rezoning requests in Raleigh &amp; Durham</title>
+  <meta name="description" content="Plat maps every open rezoning request in Raleigh and Durham, NC, from official city data, with upcoming hearings and how long approvals take.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d11'/%3E%3Cpath d='M10 7h7.2a6.6 6.6 0 0 1 0 13.2H14.6V25H10Z M14.6 11.2v4.8h2.6a2.4 2.4 0 0 0 0-4.8Z' fill='white' fill-rule='evenodd'/%3E%3Ccircle cx='23' cy='23' r='2.6' fill='%23ff8a4c'/%3E%3C/svg%3E">
 
-  <!-- Leaflet: a free, open-source map library (no account needed) -->
+  <!-- Fonts (free, from Google Fonts) and the map library (free, open source) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="title">
-      <h1>Rezoning Requests</h1>
-      <p class="sub">Open cases in Raleigh &amp; Durham, NC</p>
+
+  <!-- ===== Top navigation ===== -->
+  <nav class="nav">
+    <a class="brand" href="#top" aria-label="Plat home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M10 7h7.2a6.6 6.6 0 0 1 0 13.2H14.6V25H10Z M14.6 11.2v4.8h2.6a2.4 2.4 0 0 0 0-4.8Z" fill-rule="evenodd"/><circle cx="23" cy="23" r="2.6"/></svg>
+      Plat
+    </a>
+    <div class="nav-links">
+      <a href="#explore">Map</a>
+      <a href="#upcoming">Coming up</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#about">About the data</a>
     </div>
-    <div class="filters" id="filters" role="group" aria-label="Filter by city"></div>
+    <a class="btn btn-small" href="#explore">Open the map</a>
+  </nav>
+
+  <!-- ===== Opening screen ===== -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="kicker">Raleigh &amp; Durham, North Carolina</p>
+        <h1>Every open rezoning request in Raleigh and Durham, on one map.</h1>
+        <p class="lede">Rezoning is the first public sign of what gets built next. Plat pulls it straight
+          from official city data every morning and puts it in plain English.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#explore">Explore the map</a>
+          <a class="btn btn-ghost" href="#upcoming">See upcoming hearings</a>
+        </div>
+      </div>
+      <figure class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 430" id="plat-drawing"></svg>
+      </figure>
+    </div>
+    <dl class="stats" id="stats"></dl>
   </header>
 
-  <main class="layout">
-    <div id="map" aria-label="Map of rezoning requests"></div>
+  <main>
+    <!-- ===== The map ===== -->
+    <section class="band" id="explore">
+      <div class="section-head">
+        <h2>Explore open requests</h2>
+        <p>Search by project, address or case number. Tap any pin or row for the details.</p>
+      </div>
 
-    <aside class="panel" id="panel">
-      <button class="grabber" id="grabber" aria-label="Expand or collapse list"><span></span></button>
-      <div class="panel-body" id="panel-body"></div>
-      <footer class="panel-foot" id="panel-foot"></footer>
-    </aside>
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" type="search" placeholder="Search projects, addresses, case numbers" autocomplete="off">
+        </label>
+        <div class="chips" id="city-chips" role="group" aria-label="Filter by city"></div>
+        <label class="select">
+          <span>Zoning type</span>
+          <select id="type-filter"></select>
+        </label>
+        <label class="select">
+          <span>Sort</span>
+          <select id="sort">
+            <option value="newest">Newest filed</option>
+            <option value="hearing">Next hearing</option>
+            <option value="acres">Largest site</option>
+            <option value="units">Most units</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="explorer">
+        <aside class="list-pane" id="list-pane" aria-live="polite"></aside>
+        <div class="map-wrap"><div id="map" aria-label="Map of rezoning requests"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Upcoming hearings ===== -->
+    <section class="band band-tint" id="upcoming">
+      <div class="section-head">
+        <h2>Coming up</h2>
+        <p id="upcoming-note"></p>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- ===== Pipeline charts ===== -->
+    <section class="band" id="pipeline">
+      <div class="section-head">
+        <h2>The pipeline at a glance</h2>
+        <p>Built from the full case history Plat saves each day, not just today's open requests.</p>
+      </div>
+      <div class="charts">
+        <figure class="chart" id="chart-durham"></figure>
+        <figure class="chart" id="chart-types"></figure>
+        <figure class="chart chart-wide" id="chart-raleigh"></figure>
+      </div>
+    </section>
+
+    <!-- ===== About the data ===== -->
+    <section class="band band-ink" id="about">
+      <div class="section-head">
+        <h2>About the data</h2>
+        <p>Plat only shows what the cities publish. Nothing is guessed or made up.</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <h3>Where it comes from</h3>
+          <ul class="plain" id="sources"></ul>
+        </div>
+        <div>
+          <h3>House rules</h3>
+          <ul class="plain">
+            <li>Official city data only, refreshed automatically every morning.</li>
+            <li>If a city doesn't publish a detail, Plat says <em>not listed</em>.</li>
+            <li>Sizes like "up to 350 apartment units" are quoted word for word from the city.</li>
+            <li>Zoning codes are explained using the city's own definitions.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What's missing</h3>
+          <ul class="plain">
+            <li><strong>Raleigh</strong> doesn't publish the applicant, filing date, project description, unit counts or hearing dates.</li>
+            <li><strong>Durham</strong> doesn't publish an address, applicant or acreage. Acres shown are measured from the city's mapped boundary.</li>
+            <li>Durham's "open" list comes from the planning department's Active cases, because its older case tracker still shows many decided cases as under review.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div><strong>Plat</strong> · An independent project. Not affiliated with the City of Raleigh, the City of Durham or Durham County.</div>
+    <div id="pulled"></div>
+  </footer>
+
+  <!-- Case details on phones open in this sheet -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Case details">
+      <button class="sheet-close" id="sheet-close" aria-label="Close">×</button>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <!-- The rezoning data, created by scripts/fetch_data.py -->
   <script src="data/rezonings.js"></script>
   <script src="app.js"></script>
 </body>
