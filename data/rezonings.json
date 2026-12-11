@@ -1,14 +1,14 @@
 {
  "cities": {
   "Raleigh": {
-   "pulled_at": "2026-12-11T08:28:19+00:00",
+   "pulled_at": "2026-12-11T17:06:33+00:00",
    "source": "City of Raleigh, Rezoning Requests dataset",
    "source_url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Rezoning_Case_Boundaries_View/FeatureServer/0",
    "total_cases": 743,
    "open_cases": 16
   },
   "Durham": {
-   "pulled_at": "2026-12-11T08:28:21+00:00",
+   "pulled_at": "2026-12-11T17:06:38+00:00",
    "source": "Durham City-County Planning, Zoning Change Cases dataset",
    "source_url": "https://webgis2.durhamnc.gov/server/rest/services/ProjectServices/Planning_ZoningCaseComments/MapServer/0",
    "total_cases": 183,
