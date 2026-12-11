@@ -519,6 +519,121 @@ def summary_stats(records):
 
 
 # ---------------------------------------------------------------------------
+# History: remember every case from day to day and record what changed
+# ---------------------------------------------------------------------------
+# data/history.json is Plat's memory. Each day the script compares today's
+# city data with what it saw before and writes down the differences
+# ("events"): a new request, a status change, a hearing date added, or a case
+# that disappeared from the city's data. The first run only records a
+# starting point ("baseline"), so existing cases are never reported as new.
+# data/snapshots/ keeps a small copy of each day's statuses, in case we ever
+# want to re-check the history from scratch.
+HISTORY = DATA / "history.json"
+SNAPSHOTS = DATA / "snapshots"
+EVENTS_ON_PAGE_DAYS = 90
+RE_HEARING = re.compile(r"Commission|Council|Commissioners")
+
+
+def local_today():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    except Exception:
+        return datetime.now(timezone.utc).date().isoformat()
+
+
+def case_state(r):
+    return {
+        "status": r["status"],
+        "is_open": r["is_open"],
+        "decision_date": r["decision_date"],
+        "hearings": sorted([m["label"], m["date"]] for m in (r.get("milestones") or [])
+                           if m.get("date") and RE_HEARING.search(m["label"])),
+    }
+
+
+def update_history(records, today):
+    if HISTORY.exists():
+        history = json.loads(HISTORY.read_text())
+    else:
+        history = {"tracking_started": today, "cases": {}, "events": []}
+    cases = history["cases"]
+    baseline = not cases
+    events = []
+
+    def event(r, kind, **extra):
+        events.append({
+            "date": today, "id": r["id"], "city": r["city"], "case_number": r["case_number"],
+            "name": r.get("project_name") or r.get("address") or r["case_number"], "kind": kind, **extra,
+        })
+
+    for r in records:
+        now = case_state(r)
+        before = cases.get(r["id"])
+        if before is None:
+            before = {"first_seen": None if baseline else today, "status_history": [{"date": today, "status": now["status"]}]}
+            if not baseline:
+                event(r, "new", to=now["status"])
+        else:
+            if before.get("missing_since"):
+                event(r, "back", to=now["status"])
+                before.pop("missing_since")
+            if before.get("status") != now["status"]:
+                event(r, "status", **{"from": before.get("status"), "to": now["status"]})
+                before["status_history"].append({"date": today, "status": now["status"]})
+            if not before.get("decision_date") and now["decision_date"]:
+                event(r, "decision", to=now["decision_date"])
+            old_hearings = {tuple(h) for h in before.get("hearings", [])}
+            for label, date in now["hearings"]:
+                if (label, date) not in old_hearings and date >= today:
+                    event(r, "hearing", label=label, to=date)
+        before.update(now)
+        before["name"] = r.get("project_name") or r.get("address") or r["case_number"]
+        before["last_seen"] = today
+        cases[r["id"]] = before
+        r["first_seen"] = before["first_seen"]
+
+    # Cases the city no longer lists. Skip this check for a city whose data
+    # suddenly shrank by more than half: that's more likely a city data
+    # problem than hundreds of real removals.
+    today_ids = {r["id"] for r in records}
+    for city in sorted({k.split("-", 1)[0] for k in cases}):
+        known = [k for k, c in cases.items() if k.startswith(city + "-") and not c.get("missing_since")]
+        seen = [k for k in known if k in today_ids]
+        if known and len(seen) < len(known) / 2:
+            print(f"WARNING: {city} returned far fewer cases than before; not marking any as removed today.")
+            continue
+        for k in known:
+            if k not in today_ids:
+                c = cases[k]
+                c["missing_since"] = today
+                events.append({"date": today, "id": k, "city": city.capitalize(), "case_number": k.split("-", 1)[1],
+                               "name": c.get("name") or k.split("-", 1)[1], "kind": "removed", "from": c.get("status")})
+
+    history["events"].extend(events)
+    history["last_run"] = today
+    HISTORY.write_text(json.dumps(history, indent=1))
+
+    SNAPSHOTS.mkdir(exist_ok=True)
+    (SNAPSHOTS / f"{today}.json").write_text(json.dumps(
+        {r["id"]: [r["status"], r["is_open"], r["decision_date"]] for r in records}, separators=(",", ":")))
+
+    recent = [e for e in history["events"] if e["date"] >= _days_before(today, EVENTS_ON_PAGE_DAYS)]
+    summary = {"tracking_started": history["tracking_started"], "last_run": today,
+               "events": sorted(recent, key=lambda e: e["date"], reverse=True)}
+    if baseline:
+        print(f"History: started tracking today ({today}) with {len(records)} cases as the starting point.")
+    else:
+        print(f"History: {len(events)} change(s) recorded today.")
+    return summary
+
+
+def _days_before(iso, n):
+    from datetime import date, timedelta
+    return (date.fromisoformat(iso) - timedelta(days=n)).isoformat()
+
+
+# ---------------------------------------------------------------------------
 # Save everything
 # ---------------------------------------------------------------------------
 
@@ -549,9 +664,21 @@ def main():
         },
         "records": raleigh + durham,
     }
+    # A few Raleigh case numbers appear twice (two separate decisions filed
+    # under one number). Give each extra one its own id, in a stable order,
+    # so the history can follow them separately.
+    by_id = {}
+    for r in output["records"]:
+        by_id.setdefault(r["id"], []).append(r)
+    for same in by_id.values():
+        if len(same) > 1:
+            same.sort(key=lambda r: (r["decision_date"] or "", r["address"] or "", r["project_name"] or ""))
+            for n, r in enumerate(same[1:], start=2):
+                r["id"] = f"{r['id']}-part{n}"
     for r in output["records"]:
         r["requested_zoning_type"] = zoning_type(r)
     output["stats"] = summary_stats(output["records"])
+    output["history"] = update_history(output["records"], local_today())
 
     (DATA / "rezonings.json").write_text(json.dumps(output, indent=1))
     # The map only shows open requests, so it gets a smaller copy with just
