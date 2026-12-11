@@ -442,6 +442,83 @@ def fetch_durham():
 
 
 # ---------------------------------------------------------------------------
+# Grouping and summary numbers (for the Plat page)
+# ---------------------------------------------------------------------------
+
+# Requested zoning is grouped using words in the city's own district names
+# (for example "Industrial Light" -> Industrial). This describes the ZONING
+# asked for, not the project, so the page labels it "requested zoning type".
+RALEIGH_TYPE_BY_DISTRICT = {
+    "R-1": "Residential", "R-2": "Residential", "R-4": "Residential",
+    "R-6": "Residential", "R-10": "Residential", "MH": "Residential",
+    "RX": "Mixed use", "NX": "Mixed use", "CX": "Mixed use", "DX": "Mixed use",
+    "OX": "Mixed use", "IX": "Mixed use",
+    "OP": "Office", "IH": "Industrial", "CMP": "Campus",
+    "PD": "Planned development", "AP": "Agricultural", "CM": "Conservation",
+}
+RE_RALEIGH_DISTRICT = re.compile(r"\b(R-(?:10|1|2|4|6)|RX|NX|CX|DX|OX|IX|OP|IH|CMP|PD|AP|CM|MH)\b")
+
+
+def zoning_type(record):
+    text = record.get("requested_zoning") or ""
+    if not text:
+        return None
+    if record["city"] == "Raleigh":
+        types = {RALEIGH_TYPE_BY_DISTRICT[m] for m in RE_RALEIGH_DISTRICT.findall(text)}
+    else:
+        t = text.lower()
+        types = set()
+        if "mixed use" in t:
+            types.add("Mixed use")
+        elif "residential" in t or re.search(r"\bpdr\b", t):
+            types.add("Residential")
+        if "commercial" in t:
+            types.add("Commercial")
+        if "industrial" in t:
+            types.add("Industrial")
+        if "office" in t:
+            types.add("Office")
+    if not types:
+        return None
+    return types.pop() if len(types) == 1 else "Multiple types"
+
+
+def days_between(a, b):
+    return (datetime.fromisoformat(b) - datetime.fromisoformat(a)).days
+
+
+def summary_stats(records):
+    open_ = [r for r in records if r["is_open"]]
+    stats = {
+        "open_by_city": {},
+        "open_by_type": {},
+        "units_listed": sum(r["units"] or 0 for r in open_),
+        "cases_with_units": sum(1 for r in open_ if r["units"]),
+        "acres_total": round(sum(r["acres"] or 0 for r in open_)),
+        "raleigh_outcomes_by_year": {},
+        "durham_approval_days": [],
+    }
+    for r in open_:
+        stats["open_by_city"][r["city"]] = stats["open_by_city"].get(r["city"], 0) + 1
+        t = r["requested_zoning_type"] or "Not listed"
+        row = stats["open_by_type"].setdefault(t, {"Raleigh": 0, "Durham": 0})
+        row[r["city"]] += 1
+    for r in records:
+        if r["city"] == "Raleigh" and r["case_year"] and r["status"]:
+            y = stats["raleigh_outcomes_by_year"].setdefault(str(r["case_year"]), {})
+            y[r["status"]] = y.get(r["status"], 0) + 1
+        if r["city"] == "Durham" and r["date_filed"] and r["decision_date"]:
+            n = days_between(r["date_filed"], r["decision_date"])
+            if n > 0:
+                stats["durham_approval_days"].append({
+                    "case": r["case_number"], "name": r["project_name"], "days": n,
+                    "filed": r["date_filed"], "approved": r["decision_date"],
+                })
+    stats["durham_approval_days"].sort(key=lambda x: x["days"])
+    return stats
+
+
+# ---------------------------------------------------------------------------
 # Save everything
 # ---------------------------------------------------------------------------
 
@@ -472,6 +549,9 @@ def main():
         },
         "records": raleigh + durham,
     }
+    for r in output["records"]:
+        r["requested_zoning_type"] = zoning_type(r)
+    output["stats"] = summary_stats(output["records"])
 
     (DATA / "rezonings.json").write_text(json.dumps(output, indent=1))
     # The map only shows open requests, so it gets a smaller copy with just
