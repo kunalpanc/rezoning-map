@@ -1,0 +1,42 @@
+# Runs the data script on GitHub's computers every morning, then saves the
+# fresh data so the website updates by itself. Free for public repositories.
+#
+# To run it right away: on GitHub, open the "Actions" tab, click
+# "Update rezoning data", then "Run workflow".
+
+name: Update rezoning data
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # every day at 11:00 UTC (6 or 7 AM Eastern)
+  workflow_dispatch:        # adds a "Run workflow" button
+
+permissions:
+  contents: write           # allows saving the new data back to the repository
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the project files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pull the latest data from Raleigh and Durham
+        run: python scripts/fetch_data.py
+
+      - name: Save the new data
+        run: |
+          git config user.name "rezoning-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Update rezoning data"
+            git push
+          fi
