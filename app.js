@@ -432,8 +432,18 @@
     $("pulled").innerHTML = CITIES.filter((c) => DATA.cities[c]).map((c) => `${esc(c)} data pulled ${esc(fmtDateTime(DATA.cities[c].pulled_at))}`).join(" · ");
   }
 
+  // ---------- Contact: the address is put together here so simple spam bots can't read it from the page ----------
+  function wireEmail() {
+    const addr = ["kunalpanchal1205", "gmail.com"].join("@");
+    document.querySelectorAll(".js-email").forEach((a) => {
+      a.href = "mailto:" + addr + "?subject=" + encodeURIComponent("Plat");
+      a.title = addr;
+    });
+  }
+
   // ---------- Start ----------
   drawPlat();
+  wireEmail();
   renderStats();
   renderToolbar();
   const first = filtered();

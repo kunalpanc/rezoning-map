@@ -219,6 +219,14 @@ button, input, select { font: inherit; color: inherit; }
 .about-grid h3 { font-size: 18px; color: #fff; margin-bottom: 10px; }
 .plain { list-style: none; padding: 0; margin: 0; }
 .plain li { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
+.contact-strip { margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.contact-strip p { margin: 0; color: #b8c0cc; font-size: 15px; }
+.contact-strip .js-email { font-weight: 600; }
+.contact-li { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; color: #fff !important; text-decoration: none; font-weight: 600; font-size: 14.5px; }
+.contact-li:hover { border-color: var(--raleigh-soft); }
+.footer-links { white-space: nowrap; margin-left: 6px; }
+.footer a { color: var(--muted); }
+.footer a:hover { color: var(--ink); }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 22px max(5vw, 16px); font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 
 /* ---------- Phone sheet ---------- */
