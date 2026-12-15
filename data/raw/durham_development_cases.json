@@ -19673,5 +19673,30 @@
    "x": -78.97850992756236,
    "y": 35.903994648618
   }
+ },
+ {
+  "attributes": {
+   "OBJECTID": 22910,
+   "A_NUMBER": "Z2600044A",
+   "A_TYPE": "I_REZ",
+   "A_DATE": 1797258140000,
+   "A_STATUS": "UN_RE",
+   "A_STATUS_DATE": 1797258147000,
+   "A_PROJECT_NAME": "Guess Road Initial",
+   "A_DESCRIPTION": "90 single family lots",
+   "A_USER_ID": "CHEZNEYUP",
+   "A_CASE_PLANNER": "ACAIN",
+   "StatCode": "UN_RE",
+   "AppStatus": "Under Review",
+   "AppCode": "I_REZ",
+   "AppType": "Initial Zoning Map Change",
+   "CasePlanner": "Aaron Cain",
+   "EMAIL": "Aaron.Cain@durhamnc.gov",
+   "ORIG_FID": 22911
+  },
+  "geometry": {
+   "x": -78.93993452267726,
+   "y": 36.09311743369834
+  }
  }
 ]

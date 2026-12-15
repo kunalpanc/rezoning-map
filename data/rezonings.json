@@ -1,18 +1,18 @@
 {
  "cities": {
   "Raleigh": {
-   "pulled_at": "2026-12-14T02:24:02+00:00",
+   "pulled_at": "2026-12-15T08:25:56+00:00",
    "source": "City of Raleigh, Rezoning Requests dataset",
    "source_url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Rezoning_Case_Boundaries_View/FeatureServer/0",
    "total_cases": 743,
    "open_cases": 16
   },
   "Durham": {
-   "pulled_at": "2026-12-14T02:24:05+00:00",
+   "pulled_at": "2026-12-15T08:25:58+00:00",
    "source": "Durham City-County Planning, Zoning Change Cases dataset",
    "source_url": "https://webgis2.durhamnc.gov/server/rest/services/ProjectServices/Planning_ZoningCaseComments/MapServer/0",
-   "total_cases": 184,
-   "open_cases": 46
+   "total_cases": 185,
+   "open_cases": 47
   }
  },
  "records": [
@@ -41525,6 +41525,61 @@
    "first_seen": null
   },
   {
+   "id": "durham-Z2600043",
+   "city": "Durham",
+   "case_number": "Z2600043",
+   "related_case_numbers": [
+    "BDG2600016"
+   ],
+   "case_type": "Reoning and Annexation",
+   "case_year": null,
+   "project_name": "Durham Water Treatment Plant",
+   "address": null,
+   "acres": 144.19,
+   "acres_note": "measured from the city's mapped case boundary",
+   "current_zoning": "Residential Rural (RR) and Residential Suburban - 20 (RS-20)",
+   "current_zoning_explained": [],
+   "requested_zoning": "Industrial Light (IL)",
+   "requested_zoning_explained": [],
+   "description": "A proposal to rezone and annex two parcels of land from Residential Rural (RR) and Residential Suburban-20 (RS-20), county jurisdiction, to Industrial Light (IL), city jurisdiction, for the current wastewater treatment facility and future southern water facility to a zoning district compatible for major utilities.",
+   "status": "Active",
+   "is_open": true,
+   "status_date": null,
+   "date_filed": "2026-12-23",
+   "decision_date": null,
+   "milestones": [
+    {
+     "label": "Pre-submittal meeting",
+     "as_written": "12/9/2026",
+     "date": "2026-12-09"
+    },
+    {
+     "label": "Application submitted",
+     "as_written": "12/23/2026",
+     "date": "2026-12-23"
+    }
+   ],
+   "proposed_use": null,
+   "units": null,
+   "units_as_written": [],
+   "square_feet": null,
+   "square_feet_as_written": [],
+   "applicant": null,
+   "staff_contact": "Aaron Cain",
+   "links": [
+    {
+     "label": "City of Durham zoning map change page",
+     "url": "https://www.durhamnc.gov/4754/Zoning-Map-Change"
+    }
+   ],
+   "lat": 35.903994648618,
+   "lng": -78.97850992756236,
+   "source": "Durham City-County Planning, Zoning Change Cases and Development Cases datasets",
+   "source_url": "https://webgis2.durhamnc.gov/server/rest/services/ProjectServices/Planning_ZoningCaseComments/MapServer/0",
+   "requested_zoning_type": "Industrial",
+   "first_seen": "2026-12-15"
+  },
+  {
    "id": "durham-Z2300031",
    "city": "Durham",
    "case_number": "Z2300031",
@@ -43718,7 +43773,7 @@
    "case_year": null,
    "project_name": "World Trade Multifamily",
    "address": null,
-   "acres": 6.51,
+   "acres": 16.19,
    "acres_note": "measured from the city's mapped case boundary",
    "current_zoning": "Planned Development Residential 13.367 (PDR 13.367)",
    "current_zoning_explained": [],
@@ -47027,7 +47082,7 @@
    "case_year": null,
    "project_name": "Townes at Sherron Rd Amendment",
    "address": null,
-   "acres": 1.61,
+   "acres": 5.35,
    "acres_note": "measured from the city's mapped case boundary",
    "current_zoning": "Planned Development Residential 6.904 (PDR 6.904)",
    "current_zoning_explained": [],
@@ -53430,7 +53485,7 @@
  "stats": {
   "open_by_city": {
    "Raleigh": 16,
-   "Durham": 46
+   "Durham": 47
   },
   "open_by_type": {
    "Mixed use": {
@@ -53441,13 +53496,13 @@
     "Raleigh": 7,
     "Durham": 25
    },
+   "Industrial": {
+    "Raleigh": 0,
+    "Durham": 8
+   },
    "Not listed": {
     "Raleigh": 0,
     "Durham": 5
-   },
-   "Industrial": {
-    "Raleigh": 0,
-    "Durham": 7
    },
    "Commercial": {
     "Raleigh": 0,
@@ -53464,7 +53519,7 @@
   },
   "units_listed": 4777,
   "cases_with_units": 22,
-  "acres_total": 1541,
+  "acres_total": 1699,
   "raleigh_outcomes_by_year": {
    "2014": {
     "Denied": 3,
@@ -53739,8 +53794,17 @@
  },
  "history": {
   "tracking_started": "2026-12-11",
-  "last_run": "2026-12-13",
+  "last_run": "2026-12-15",
   "events": [
+   {
+    "date": "2026-12-15",
+    "id": "durham-Z2600043",
+    "city": "Durham",
+    "case_number": "Z2600043",
+    "name": "Durham Water Treatment Plant",
+    "kind": "new",
+    "to": "Active"
+   },
    {
     "date": "2026-12-12",
     "id": "durham-Z2600015",
