@@ -19698,5 +19698,30 @@
    "x": -78.93993452267726,
    "y": 36.09311743369834
   }
+ },
+ {
+  "attributes": {
+   "OBJECTID": 22922,
+   "A_NUMBER": "Z2600045",
+   "A_TYPE": "D_REZ",
+   "A_DATE": 1797523958000,
+   "A_STATUS": "UN_RE",
+   "A_STATUS_DATE": 1797524017000,
+   "A_PROJECT_NAME": "8018 & 8060 Fayetteville Road",
+   "A_DESCRIPTION": "PDR rezoning to facilitate future residential and commercial development",
+   "A_USER_ID": "CHEZNEYUP",
+   "A_CASE_PLANNER": "ACAIN",
+   "StatCode": "UN_RE",
+   "AppStatus": "Under Review",
+   "AppCode": "D_REZ",
+   "AppType": "Zoning Map Change",
+   "CasePlanner": "Aaron Cain",
+   "EMAIL": "Aaron.Cain@durhamnc.gov",
+   "ORIG_FID": 22923
+  },
+  "geometry": {
+   "x": -78.94991696643966,
+   "y": 35.885697665682436
+  }
  }
 ]
