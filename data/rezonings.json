@@ -1,14 +1,14 @@
 {
  "cities": {
   "Raleigh": {
-   "pulled_at": "2026-12-20T16:00:26+00:00",
+   "pulled_at": "2026-12-21T20:07:59+00:00",
    "source": "City of Raleigh, Rezoning Requests dataset",
    "source_url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Rezoning_Case_Boundaries_View/FeatureServer/0",
-   "total_cases": 743,
-   "open_cases": 16
+   "total_cases": 745,
+   "open_cases": 18
   },
   "Durham": {
-   "pulled_at": "2026-12-20T16:00:27+00:00",
+   "pulled_at": "2026-12-21T20:08:04+00:00",
    "source": "Durham City-County Planning, Zoning Change Cases dataset",
    "source_url": "https://webgis2.durhamnc.gov/server/rest/services/ProjectServices/Planning_ZoningCaseComments/MapServer/0",
    "total_cases": 185,
@@ -41365,6 +41365,124 @@
    "first_seen": null
   },
   {
+   "id": "raleigh-Z-42-2026",
+   "city": "Raleigh",
+   "case_number": "Z-42-2026",
+   "case_type": "Z",
+   "case_year": 2026,
+   "project_name": null,
+   "address": "Dowling Rd & Hunnicutt Dr Assemblage",
+   "acres": 26.21,
+   "current_zoning": "R-6",
+   "current_zoning_explained": [
+    {
+     "code": "R-6",
+     "meaning": "Residential-6"
+    }
+   ],
+   "requested_zoning": "R-10-CU",
+   "requested_zoning_explained": [
+    {
+     "code": "R-10-CU",
+     "meaning": "Residential-10, with zoning conditions"
+    }
+   ],
+   "description": null,
+   "status": "In Process",
+   "is_open": true,
+   "status_date": null,
+   "date_filed": null,
+   "decision_date": null,
+   "proposed_use": null,
+   "units": null,
+   "square_feet": null,
+   "applicant": null,
+   "staff_contact": null,
+   "links": [
+    {
+     "label": "Case record (City of Raleigh permit portal)",
+     "url": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/search?m=1&fm=1&ps=10&pn=1&em=true&st=rezn-0042-2026"
+    },
+    {
+     "label": "City of Raleigh rezoning page",
+     "url": "https://raleighnc.gov/planning/services/rezoning-process/rezoning-cases"
+    },
+    {
+     "label": "Parcel on Raleigh iMAPS",
+     "url": "https://maps.raleighnc.gov/iMAPS/?pin=1723822564,1723725368,1723724441,1723727817,1723728891,1723729797,1723728804,1723727651,1723726665,1723725668,1723727470,1723723573"
+    }
+   ],
+   "lat": 35.76185205635925,
+   "lng": -78.56941004376397,
+   "source": "City of Raleigh, Rezoning Requests dataset",
+   "source_url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Rezoning_Case_Boundaries_View/FeatureServer/0",
+   "requested_zoning_type": "Residential",
+   "first_seen": "2026-12-21"
+  },
+  {
+   "id": "raleigh-Z-43-2026",
+   "city": "Raleigh",
+   "case_number": "Z-43-2026",
+   "case_type": "Z",
+   "case_year": 2026,
+   "project_name": null,
+   "address": "Barrett Dr Assemblage",
+   "acres": 14.76,
+   "current_zoning": "OX-3, OX-3-GR, R-4",
+   "current_zoning_explained": [
+    {
+     "code": "OX-3",
+     "meaning": "Office Mixed Use, height limit 3 stories"
+    },
+    {
+     "code": "OX-3-GR",
+     "meaning": "Office Mixed Use, height limit 3 stories, Green frontage"
+    },
+    {
+     "code": "R-4",
+     "meaning": "Residential-4"
+    }
+   ],
+   "requested_zoning": "OX-12-CU",
+   "requested_zoning_explained": [
+    {
+     "code": "OX-12-CU",
+     "meaning": "Office Mixed Use, height limit 12 stories, with zoning conditions"
+    }
+   ],
+   "description": null,
+   "status": "In Process",
+   "is_open": true,
+   "status_date": null,
+   "date_filed": null,
+   "decision_date": null,
+   "proposed_use": null,
+   "units": null,
+   "square_feet": null,
+   "applicant": null,
+   "staff_contact": null,
+   "links": [
+    {
+     "label": "Case record (City of Raleigh permit portal)",
+     "url": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/search?m=1&fm=1&ps=10&pn=1&em=true&st=rezn-0043-2026"
+    },
+    {
+     "label": "City of Raleigh rezoning page",
+     "url": "https://raleighnc.gov/planning/services/rezoning-process/rezoning-cases"
+    },
+    {
+     "label": "Parcel on Raleigh iMAPS",
+     "url": "https://maps.raleighnc.gov/iMAPS/?pin=1705864817,1705864770,1705867748,1705866339,1705865528,1705869428,1705961561,1705963575,1705962874,1705971022,1705972293,1705973484"
+    }
+   ],
+   "lat": 35.82886097803896,
+   "lng": -78.63239151033517,
+   "source": "City of Raleigh, Rezoning Requests dataset",
+   "source_url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Rezoning_Case_Boundaries_View/FeatureServer/0",
+   "requested_zoning_type": "Mixed use",
+   "first_seen": "2026-12-21"
+  },
+  {
    "id": "durham-Z2400012",
    "city": "Durham",
    "case_number": "Z2400012",
@@ -53494,16 +53612,16 @@
  ],
  "stats": {
   "open_by_city": {
-   "Raleigh": 16,
+   "Raleigh": 18,
    "Durham": 46
   },
   "open_by_type": {
    "Mixed use": {
-    "Raleigh": 9,
+    "Raleigh": 10,
     "Durham": 0
    },
    "Residential": {
-    "Raleigh": 7,
+    "Raleigh": 8,
     "Durham": 24
    },
    "Industrial": {
@@ -53529,7 +53647,7 @@
   },
   "units_listed": 4442,
   "cases_with_units": 21,
-  "acres_total": 1669,
+  "acres_total": 1710,
   "raleigh_outcomes_by_year": {
    "2014": {
     "Denied": 3,
@@ -53598,7 +53716,7 @@
    },
    "2026": {
     "Approved": 21,
-    "In Process": 15,
+    "In Process": 17,
     "Denied": 1,
     "Withdrawn": 1
    }
@@ -53804,8 +53922,26 @@
  },
  "history": {
   "tracking_started": "2026-12-11",
-  "last_run": "2026-12-20",
+  "last_run": "2026-12-21",
   "events": [
+   {
+    "date": "2026-12-21",
+    "id": "raleigh-Z-42-2026",
+    "city": "Raleigh",
+    "case_number": "Z-42-2026",
+    "name": "Dowling Rd & Hunnicutt Dr Assemblage",
+    "kind": "new",
+    "to": "In Process"
+   },
+   {
+    "date": "2026-12-21",
+    "id": "raleigh-Z-43-2026",
+    "city": "Raleigh",
+    "case_number": "Z-43-2026",
+    "name": "Barrett Dr Assemblage",
+    "kind": "new",
+    "to": "In Process"
+   },
    {
     "date": "2026-12-19",
     "id": "durham-Z2500023",

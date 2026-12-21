@@ -17826,5 +17826,53 @@
    "x": -78.62213305105259,
    "y": 35.83129810075747
   }
+ },
+ {
+  "attributes": {
+   "OBJECTID": 4603,
+   "ZONE_CASE": "Z-42-2026",
+   "Location": "Dowling Rd & Hunnicutt Dr Assemblage",
+   "Acres": 26.21,
+   "PrevZoning": "R-6",
+   "ZON_REQ": "R-10-CU",
+   "STATUS": "In Process",
+   "StatusDate": null,
+   "StaffContact": null,
+   "ContactLink": null,
+   "CurrentInfoLink": "https://raleighnc.gov/planning/services/rezoning-process/rezoning-cases",
+   "IMAPS_Link": "https://maps.raleighnc.gov/iMAPS/?pin=1723822564,1723725368,1723724441,1723727817,1723728891,1723729797,1723728804,1723727651,1723726665,1723725668,1723727470,1723723573",
+   "CASE_TYPE": "Z",
+   "ZN_CASE_NUM": 42,
+   "ZN_CASE_YEAR": 2026,
+   "EG_Link": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/search?m=1&fm=1&ps=10&pn=1&em=true&st=rezn-0042-2026"
+  },
+  "centroid": {
+   "x": -78.56941004376397,
+   "y": 35.76185205635925
+  }
+ },
+ {
+  "attributes": {
+   "OBJECTID": 4627,
+   "ZONE_CASE": "Z-43-2026",
+   "Location": "Barrett Dr Assemblage",
+   "Acres": 14.76,
+   "PrevZoning": "OX-3, OX-3-GR, R-4",
+   "ZON_REQ": "OX-12-CU",
+   "STATUS": "In Process",
+   "StatusDate": null,
+   "StaffContact": null,
+   "ContactLink": null,
+   "CurrentInfoLink": "https://raleighnc.gov/planning/services/rezoning-process/rezoning-cases",
+   "IMAPS_Link": "https://maps.raleighnc.gov/iMAPS/?pin=1705864817,1705864770,1705867748,1705866339,1705865528,1705869428,1705961561,1705963575,1705962874,1705971022,1705972293,1705973484",
+   "CASE_TYPE": "Z",
+   "ZN_CASE_NUM": 43,
+   "ZN_CASE_YEAR": 2026,
+   "EG_Link": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/search?m=1&fm=1&ps=10&pn=1&em=true&st=rezn-0043-2026"
+  },
+  "centroid": {
+   "x": -78.63239151033517,
+   "y": 35.82886097803896
+  }
  }
 ]
