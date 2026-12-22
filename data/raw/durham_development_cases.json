@@ -19723,5 +19723,30 @@
    "x": -78.94991696643966,
    "y": 35.885697665682436
   }
+ },
+ {
+  "attributes": {
+   "OBJECTID": 22934,
+   "A_NUMBER": "Z2600046",
+   "A_TYPE": "D_REZ",
+   "A_DATE": 1797884187000,
+   "A_STATUS": "UN_RE",
+   "A_STATUS_DATE": 1797884291000,
+   "A_PROJECT_NAME": "Oxford Ridge Amendment",
+   "A_DESCRIPTION": "Residential development with a maximum of 300 units, 9% of which would be affordable. Units could be sing",
+   "A_USER_ID": "CHEZNEYUP",
+   "A_CASE_PLANNER": "ACAIN",
+   "StatCode": "UN_RE",
+   "AppStatus": "Under Review",
+   "AppCode": "D_REZ",
+   "AppType": "Zoning Map Change",
+   "CasePlanner": "Aaron Cain",
+   "EMAIL": "Aaron.Cain@durhamnc.gov",
+   "ORIG_FID": 22935
+  },
+  "geometry": {
+   "x": -78.87595131423116,
+   "y": 36.05094812995997
+  }
  }
 ]
