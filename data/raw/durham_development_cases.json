@@ -2484,7 +2484,7 @@
    "A_STATUS_DATE": 1388168852000,
    "A_PROJECT_NAME": "The Oaks at Lyons Farms",
    "A_DESCRIPTION": "Initial zoning map request for associated annexation petition (BDG1300013)",
-   "A_USER_ID": "JOANNEG",
+   "A_USER_ID": "FRANCISCOM",
    "A_CASE_PLANNER": "JWIGGINS",
    "StatCode": "APP",
    "AppStatus": "Approved",
@@ -19742,7 +19742,7 @@
    "AppType": "Zoning Map Change",
    "CasePlanner": "Aaron Cain",
    "EMAIL": "Aaron.Cain@durhamnc.gov",
-   "ORIG_FID": 22935
+   "ORIG_FID": 22934
   },
   "geometry": {
    "x": -78.87595131423116,
