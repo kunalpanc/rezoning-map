@@ -1,18 +1,18 @@
 {
  "cities": {
   "Raleigh": {
-   "pulled_at": "2026-12-23T17:48:20+00:00",
+   "pulled_at": "2026-12-24T17:36:59+00:00",
    "source": "City of Raleigh, Rezoning Requests dataset",
    "source_url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Rezoning_Case_Boundaries_View/FeatureServer/0",
    "total_cases": 745,
    "open_cases": 18
   },
   "Durham": {
-   "pulled_at": "2026-12-23T17:48:23+00:00",
+   "pulled_at": "2026-12-24T17:38:00+00:00",
    "source": "Durham City-County Planning, Zoning Change Cases dataset",
    "source_url": "https://webgis2.durhamnc.gov/server/rest/services/ProjectServices/Planning_ZoningCaseComments/MapServer/0",
-   "total_cases": 185,
-   "open_cases": 46
+   "total_cases": 188,
+   "open_cases": 49
   }
  },
  "records": [
@@ -41675,6 +41675,11 @@
      "label": "Application submitted",
      "as_written": "12/23/2026",
      "date": "2026-12-23"
+    },
+    {
+     "label": "Neighborhood meeting",
+     "as_written": "January 12, 2027",
+     "date": "2027-01-12"
     }
    ],
    "proposed_use": null,
@@ -44204,6 +44209,11 @@
      "label": "Application submitted",
      "as_written": "9/25/2026",
      "date": "2026-09-25"
+    },
+    {
+     "label": "Neighborhood meeting",
+     "as_written": "December 28, 2026",
+     "date": "2026-12-28"
     }
    ],
    "proposed_use": null,
@@ -44471,6 +44481,64 @@
    "source_url": "https://webgis2.durhamnc.gov/server/rest/services/ProjectServices/Planning_ZoningCaseComments/MapServer/0",
    "requested_zoning_type": "Mixed use",
    "first_seen": null
+  },
+  {
+   "id": "durham-Z2600045",
+   "city": "Durham",
+   "case_number": "Z2600045",
+   "related_case_numbers": [],
+   "case_type": "Rezoning",
+   "case_year": null,
+   "project_name": "8018 & 8060 Fayetteville Road",
+   "address": null,
+   "acres": 9.22,
+   "acres_note": "measured from the city's mapped case boundary",
+   "current_zoning": "Residential Rural (RR)",
+   "current_zoning_explained": [],
+   "requested_zoning": "Planned Development Residential 11.513 (PDR 11.513)",
+   "requested_zoning_explained": [],
+   "description": "A proposal to rezone two parcels of land from Residential Rural (RR) to Planned Development Residential 11.513 (PDR 11.513) to facilitate a mixed-use residential and commercial development.",
+   "status": "Active",
+   "is_open": true,
+   "status_date": null,
+   "date_filed": "2026-12-17",
+   "decision_date": null,
+   "milestones": [
+    {
+     "label": "Pre-submittal meeting",
+     "as_written": "11/5/2026",
+     "date": "2026-11-05"
+    },
+    {
+     "label": "Application submitted",
+     "as_written": "12/17/2026",
+     "date": "2026-12-17"
+    },
+    {
+     "label": "Neighborhood meeting",
+     "as_written": "January 14, 2027",
+     "date": "2027-01-14"
+    }
+   ],
+   "proposed_use": null,
+   "units": null,
+   "units_as_written": [],
+   "square_feet": null,
+   "square_feet_as_written": [],
+   "applicant": null,
+   "staff_contact": "Aaron Cain",
+   "links": [
+    {
+     "label": "City of Durham zoning map change page",
+     "url": "https://www.durhamnc.gov/4754/Zoning-Map-Change"
+    }
+   ],
+   "lat": 35.885697665682436,
+   "lng": -78.94991696643966,
+   "source": "Durham City-County Planning, Zoning Change Cases and Development Cases datasets",
+   "source_url": "https://webgis2.durhamnc.gov/server/rest/services/ProjectServices/Planning_ZoningCaseComments/MapServer/0",
+   "requested_zoning_type": "Residential",
+   "first_seen": "2026-12-24"
   },
   {
    "id": "durham-Z2400040",
@@ -47264,6 +47332,59 @@
    "first_seen": null
   },
   {
+   "id": "durham-Z2600046",
+   "city": "Durham",
+   "case_number": "Z2600046",
+   "related_case_numbers": [],
+   "case_type": "Zoning Map Change (Rezoning)",
+   "case_year": null,
+   "project_name": "Oxford Ridge Amendment",
+   "address": null,
+   "acres": 62.35,
+   "acres_note": "measured from the city's mapped case boundary",
+   "current_zoning": "Planned Development Residential 9.011 (PDR 9.011)",
+   "current_zoning_explained": [],
+   "requested_zoning": "No Change",
+   "requested_zoning_explained": [],
+   "description": "A proposal to amend an existing development plan to allow for affordable units to be rental of a different housing type.",
+   "status": "Active",
+   "is_open": true,
+   "status_date": null,
+   "date_filed": "2026-12-18",
+   "decision_date": null,
+   "milestones": [
+    {
+     "label": "Pre-submittal meeting",
+     "as_written": "12/17/2026",
+     "date": "2026-12-17"
+    },
+    {
+     "label": "Application submitted",
+     "as_written": "12/18/2026",
+     "date": "2026-12-18"
+    }
+   ],
+   "proposed_use": null,
+   "units": null,
+   "units_as_written": [],
+   "square_feet": null,
+   "square_feet_as_written": [],
+   "applicant": null,
+   "staff_contact": "Aaron Cain",
+   "links": [
+    {
+     "label": "City of Durham zoning map change page",
+     "url": "https://www.durhamnc.gov/4754/Zoning-Map-Change"
+    }
+   ],
+   "lat": 36.05094812995997,
+   "lng": -78.87595131423116,
+   "source": "Durham City-County Planning, Zoning Change Cases and Development Cases datasets",
+   "source_url": "https://webgis2.durhamnc.gov/server/rest/services/ProjectServices/Planning_ZoningCaseComments/MapServer/0",
+   "requested_zoning_type": null,
+   "first_seen": "2026-12-24"
+  },
+  {
    "id": "durham-Z2400038",
    "city": "Durham",
    "case_number": "Z2400038",
@@ -47968,8 +48089,8 @@
     },
     {
      "label": "Neighborhood meeting",
-     "as_written": "January 7, 2026",
-     "date": "2026-01-07"
+     "as_written": "January 6, 2027",
+     "date": "2027-01-06"
     }
    ],
    "proposed_use": null,
@@ -48916,6 +49037,11 @@
      "label": "Application submitted",
      "as_written": "6/23/2026",
      "date": "2026-06-23"
+    },
+    {
+     "label": "Neighborhood meeting",
+     "as_written": "January 5, 2027",
+     "date": "2027-01-05"
     },
     {
      "label": "Planning Commission",
@@ -51247,6 +51373,67 @@
    "source_url": "https://webgis2.durhamnc.gov/server/rest/services/ProjectServices/Planning_ZoningCaseComments/MapServer/0",
    "requested_zoning_type": null,
    "first_seen": null
+  },
+  {
+   "id": "durham-Z2600044A",
+   "city": "Durham",
+   "case_number": "Z2600044A",
+   "related_case_numbers": [
+    "BDG2600017"
+   ],
+   "case_type": "Annexation",
+   "case_year": null,
+   "project_name": "Guess Road Initial",
+   "address": null,
+   "acres": 89.79,
+   "acres_note": "measured from the city's mapped case boundary",
+   "current_zoning": "Residential Rural (RR)",
+   "current_zoning_explained": [],
+   "requested_zoning": "N/A",
+   "requested_zoning_explained": [],
+   "description": "A proposal to annex four parcels of land from Residential Rural (RR), county jurisdiction, to Residential Rural (RR), city jurisdiction, for water and sewer access to facilitate the development of 90 single-family homes in a conservation subdivision.",
+   "status": "Active",
+   "is_open": true,
+   "status_date": null,
+   "date_filed": "2026-12-11",
+   "decision_date": null,
+   "milestones": [
+    {
+     "label": "Pre-submittal meeting",
+     "as_written": "12/3/2026",
+     "date": "2026-12-03"
+    },
+    {
+     "label": "Application submitted",
+     "as_written": "12/11/2026",
+     "date": "2026-12-11"
+    }
+   ],
+   "proposed_use": null,
+   "units": 90,
+   "units_as_written": [
+    "90 single-family homes"
+   ],
+   "square_feet": null,
+   "square_feet_as_written": [],
+   "applicant": null,
+   "staff_contact": "Aaron Cain",
+   "links": [
+    {
+     "label": "Case documents (City of Durham)",
+     "url": "https://durhamdsc.app.box.com/s/uy891ri53w36nzm7g0lbas4tm2b1s6dq"
+    },
+    {
+     "label": "City of Durham zoning map change page",
+     "url": "https://www.durhamnc.gov/4754/Zoning-Map-Change"
+    }
+   ],
+   "lat": 36.09311743369834,
+   "lng": -78.93993452267726,
+   "source": "Durham City-County Planning, Zoning Change Cases and Development Cases datasets",
+   "source_url": "https://webgis2.durhamnc.gov/server/rest/services/ProjectServices/Planning_ZoningCaseComments/MapServer/0",
+   "requested_zoning_type": null,
+   "first_seen": "2026-12-24"
   },
   {
    "id": "durham-Z2400022",
@@ -53613,7 +53800,7 @@
  "stats": {
   "open_by_city": {
    "Raleigh": 18,
-   "Durham": 46
+   "Durham": 49
   },
   "open_by_type": {
    "Mixed use": {
@@ -53622,7 +53809,7 @@
    },
    "Residential": {
     "Raleigh": 8,
-    "Durham": 24
+    "Durham": 25
    },
    "Industrial": {
     "Raleigh": 0,
@@ -53630,7 +53817,7 @@
    },
    "Not listed": {
     "Raleigh": 0,
-    "Durham": 5
+    "Durham": 7
    },
    "Commercial": {
     "Raleigh": 0,
@@ -53645,9 +53832,9 @@
     "Durham": 2
    }
   },
-  "units_listed": 4442,
-  "cases_with_units": 21,
-  "acres_total": 1710,
+  "units_listed": 4532,
+  "cases_with_units": 22,
+  "acres_total": 1871,
   "raleigh_outcomes_by_year": {
    "2014": {
     "Denied": 3,
@@ -53922,8 +54109,35 @@
  },
  "history": {
   "tracking_started": "2026-12-11",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "events": [
+   {
+    "date": "2026-12-24",
+    "id": "durham-Z2600045",
+    "city": "Durham",
+    "case_number": "Z2600045",
+    "name": "8018 & 8060 Fayetteville Road",
+    "kind": "new",
+    "to": "Active"
+   },
+   {
+    "date": "2026-12-24",
+    "id": "durham-Z2600046",
+    "city": "Durham",
+    "case_number": "Z2600046",
+    "name": "Oxford Ridge Amendment",
+    "kind": "new",
+    "to": "Active"
+   },
+   {
+    "date": "2026-12-24",
+    "id": "durham-Z2600044A",
+    "city": "Durham",
+    "case_number": "Z2600044A",
+    "name": "Guess Road Initial",
+    "kind": "new",
+    "to": "Active"
+   },
    {
     "date": "2026-12-21",
     "id": "raleigh-Z-42-2026",
